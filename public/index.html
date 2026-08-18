@@ -3,104 +3,77 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Simplier frontend development environment" />
-    <title>Simplier</title>
+    <meta name="description" content="Run fair, transparent social media giveaways with Simpliers." />
+    <title>Simpliers Giveaway</title>
     <style>
-      :root {
-        color-scheme: light;
-        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-        color: #172033;
-        background: #f3f6f4;
-      }
+      @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap");
 
-      * {
-        box-sizing: border-box;
-      }
-
-      body {
-        min-height: 100vh;
-        margin: 0;
-        display: grid;
-        place-items: center;
-        padding: 24px;
-      }
-
-      main {
-        width: min(720px, 100%);
-        padding: clamp(32px, 7vw, 72px);
-        border: 1px solid #d9e2dd;
-        border-radius: 24px;
-        background: #ffffff;
-        box-shadow: 0 24px 64px rgba(23, 32, 51, 0.1);
-      }
-
-      .eyebrow {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        margin: 0 0 24px;
-        color: #176b4d;
-        font-size: 0.8rem;
-        font-weight: 700;
-        letter-spacing: 0.12em;
-        text-transform: uppercase;
-      }
-
-      .eyebrow::before {
-        width: 10px;
-        height: 10px;
-        border-radius: 50%;
-        background: #23835f;
-        content: "";
-      }
-
-      h1 {
-        max-width: 580px;
-        margin: 0;
-        font-size: clamp(2.5rem, 8vw, 5rem);
-        line-height: 0.96;
-        letter-spacing: -0.055em;
-      }
-
-      .intro {
-        max-width: 520px;
-        margin: 28px 0 0;
-        color: #556070;
-        font-size: clamp(1rem, 2vw, 1.2rem);
-        line-height: 1.65;
-      }
-
-      .status {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 12px;
-        margin-top: 40px;
-        padding-top: 24px;
-        border-top: 1px solid #e6ebe8;
-      }
-
-      .status span {
-        padding: 8px 12px;
-        border-radius: 999px;
-        color: #354052;
-        background: #eef3f0;
-        font-size: 0.86rem;
-        font-weight: 600;
-      }
+      :root { --pink:#ec0050; --ink:#15245a; --soft:#fff4f7; --line:#f4a5bf; }
+      * { box-sizing:border-box; }
+      body { margin:0; min-width:320px; background:var(--pink); color:var(--ink); font-family:"DM Sans",Arial,sans-serif; }
+      a { color:inherit; text-decoration:none; }
+      .topbar { height:52px; display:flex; align-items:center; justify-content:space-between; max-width:1360px; margin:auto; padding:0 40px; color:#fff; font-size:14px; }
+      .micro-nav { display:flex; align-items:center; gap:3px; padding:5px; border-radius:8px; background:rgba(255,255,255,.13); }
+      .micro-nav a { padding:7px 8px; border-radius:6px; }
+      .micro-nav .active { background:#fff; color:var(--pink); }
+      .login { padding:10px 17px; border-radius:7px; background:rgba(255,255,255,.14); }
+      .page { max-width:1416px; margin:0 auto; padding:0 12px 72px; }
+      .site { overflow:hidden; border-radius:9px 9px 0 0; background:#fff; }
+      .main-nav { min-height:89px; border-bottom:1px solid #ef3469; display:flex; align-items:center; justify-content:space-between; padding:0 40px; }
+      .brand { align-self:flex-start; margin-top:10px; font-family:Outfit,sans-serif; font-size:26px; font-weight:500; letter-spacing:-1.15px; color:var(--pink); }
+      .brand span { color:#1d2857; }
+      .nav-right { display:flex; align-items:center; gap:44px; }
+      .theme { width:60px; height:31px; border-radius:20px; border:1px solid #3976db; background:#77a7f1; display:flex; align-items:center; justify-content:flex-end; padding:3px; }
+      .theme b { display:grid; place-items:center; width:23px; height:23px; border-radius:50%; background:#fff000; color:#fff; font-size:12px; }
+      .nav-links { display:flex; align-items:center; gap:34px; font-size:16px; }
+      .nav-links a { white-space:nowrap; }
+      .nav-links .accent { font-weight:700; color:#b72e71; }
+      .chev { margin-left:6px; border:solid currentColor; border-width:0 1.5px 1.5px 0; display:inline-block; padding:3px; transform:rotate(45deg) translateY(-2px); }
+      .hero { min-height:486px; position:relative; isolation:isolate; overflow:hidden; padding:51px 40px 45px; }
+      .hero::after { content:""; position:absolute; z-index:-1; width:535px; height:535px; right:-100px; top:50px; border-radius:50%; background:radial-gradient(circle at 37% 35%, #ffb6cd 0 15%, #f42a6b 16% 30%, #943785 31% 48%, transparent 49%); opacity:.92; }
+      .hero::before { content:""; position:absolute; z-index:-1; right:105px; bottom:-110px; width:380px; height:300px; border:32px solid #f8a4bc; border-radius:48% 52% 28% 72%; transform:rotate(-24deg); opacity:.55; }
+      .hero-copy { max-width:720px; }
+      h1,h2,h3 { font-family:Outfit,"DM Sans",sans-serif; }
+      h1 { margin:0; max-width:650px; color:#5a315d; font-size:clamp(45px,5.7vw,76px); line-height:.98; letter-spacing:-2.6px; font-weight:500; }
+      h1 strong { color:#d51049; font-weight:500; }
+      .hero-copy p { max-width:680px; margin:22px 0 31px; font-size:20px; line-height:1.4; letter-spacing:-.25px; }
+      .actions { display:flex; align-items:center; gap:10px; }
+      .button { display:inline-flex; align-items:center; justify-content:center; gap:16px; min-height:47px; padding:0 20px; background:var(--pink); border-radius:8px; color:white; font-size:18px; box-shadow:0 5px 10px rgba(206,0,66,.2); }
+      .arrow { font-size:32px; font-weight:300; line-height:0; }
+      .app-store { display:flex; align-items:center; gap:7px; height:45px; padding:5px 12px; border-radius:7px; color:#fff; background:#050505; line-height:.92; font-size:10px; }
+      .apple { font-size:27px; }.app-store b { display:block; font-size:20px; font-weight:500; }
+      .no-login { margin:13px 0 0 4px; color:#52628c; font-size:13px; }
+      .section { padding:72px 40px; }
+      .section.tint { background:#fff4f7; }
+      h2 { margin:0 0 28px; color:#3d2d63; font-size:36px; line-height:1.08; letter-spacing:-1px; font-weight:600; }
+      .tools { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+      .tool { min-height:210px; padding:24px; border:1px solid #f2d8e2; border-radius:17px; background:#fff; position:relative; overflow:hidden; }
+      .tool::after { content:""; position:absolute; right:-35px; bottom:-58px; width:150px; height:150px; border-radius:50%; background:#ffe1eb; }
+      .tool .icon { display:grid; place-items:center; width:42px; height:42px; border-radius:12px; color:#fff; background:var(--pink); font-size:21px; }
+      .tool h3 { margin:22px 0 7px; font-size:22px; line-height:1.1; color:#312657; }
+      .tool p { margin:0; max-width:240px; color:#65708d; line-height:1.45; font-size:14px; }
+      .tool a { display:inline-block; margin-top:20px; color:var(--pink); font-size:14px; font-weight:700; }
+      .chat-title { color:var(--pink); font-weight:700; letter-spacing:.04em; text-transform:uppercase; font-size:14px; }
+      .chat-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+      .chat-card { min-height:180px; padding:25px; border-radius:16px; color:#fff; background:#4f2869; }
+      .chat-card:nth-child(2) { background:#793d70; }.chat-card:nth-child(3) { background:#de1857; }
+      .chat-card h3 { margin:0 0 10px; font-size:22px; }.chat-card p { margin:0; line-height:1.45; color:#fff7fa; }.chat-card a { display:block; margin-top:20px; font-size:14px; font-weight:700; }
+      footer { padding:46px 40px; color:#fff; display:flex; justify-content:space-between; gap:20px; } footer .brand { color:#fff; margin:0; } footer .brand span { color:#ffb6d0; } footer p { max-width:500px; margin:14px 0 0; color:#ffd6e3; font-size:14px; line-height:1.5; } footer small { align-self:flex-end; color:#ffc1d5; }
+      .cookie { position:fixed; z-index:5; left:50%; bottom:17px; transform:translateX(-50%); width:min(736px,calc(100% - 32px)); min-height:142px; padding:19px 17px 15px; border:1px solid #d8dbe4; border-radius:17px; background:rgba(255,255,255,.96); box-shadow:0 12px 35px rgba(35,34,61,.18); }
+      .cookie h3 { margin:0 0 3px; font-family:"DM Sans",sans-serif; font-size:18px; }.cookie p { margin:0; max-width:510px; color:#5e6d96; font-size:13px; line-height:1.35; }.cookie-actions { display:flex; justify-content:center; align-items:center; gap:28px; margin-top:15px; color:#617092; font-size:13px; }.cookie button { border:0; padding:9px 14px; border-radius:8px; color:#fff; background:var(--pink); cursor:pointer; }.cookie .reject { color:#617092; background:transparent; }
+      @media (max-width:800px) { .topbar{padding:0 16px}.page{padding:0}.site{border-radius:0}.main-nav{min-height:68px;padding:0 20px}.brand{font-size:22px}.nav-right{gap:15px}.nav-links{display:none}.hero{min-height:560px;padding:48px 25px}.hero::after{right:-230px;top:210px;width:500px;height:500px}.hero-copy p{font-size:18px}.section{padding:52px 24px}.tools,.chat-grid{grid-template-columns:1fr}.tool{min-height:180px}footer{padding:36px 24px;display:block}footer small{display:block;margin-top:25px}.cookie{bottom:10px}.cookie-actions{justify-content:flex-start;gap:10px;flex-wrap:wrap} }
     </style>
   </head>
   <body>
-    <main>
-      <p class="eyebrow">Environment ready</p>
-      <h1>Build something simpler.</h1>
-      <p class="intro">
-        The Simplier frontend is running in its Alloy development environment and ready for the next iteration.
-      </p>
-      <div class="status" aria-label="Runtime status">
-        <span>Node 22</span>
-        <span>Docker Compose</span>
-        <span>Live on port 3000</span>
-      </div>
-    </main>
+    <header class="topbar"><nav class="micro-nav"><a class="active" href="#top">simpliers</a><a href="#giveaway">Giveaway</a><a href="#tools">Blog</a></nav><a class="login" href="#login">Login</a></header>
+    <div class="page"><div class="site" id="top">
+      <nav class="main-nav"><a class="brand" href="#top">simpliers <span>Giveaway</span></a><div class="nav-right"><span class="theme" aria-label="Light theme"><b>☁</b></span><div class="nav-links"><a href="#giveaway">Do Giveaway <i class="chev"></i></a><a class="accent" href="#chat">DM Automations</a><a href="#tools">Tools &amp; Games <i class="chev"></i></a><a href="#prices">Prices</a><a href="#support">Support</a></div></div></nav>
+      <main>
+        <section class="hero"><div class="hero-copy"><h1><strong>Giveaway</strong> Running Made <strong>Simple</strong></h1><p>Pick winners from comments, retweets etc. Filter entries, check rules, and publish results with certification.</p><div class="actions"><a class="button" href="#giveaway">Try Instagram Giveaway <span class="arrow">›</span></a><a class="app-store" href="#app"><span class="apple">●</span><span>Download on the<b>App Store</b></span></a></div><div class="no-login">No login required.</div></div></section>
+        <section class="section" id="giveaway"><h2>Giveaway Pickers and Free Giveaway Tools</h2><div class="tools"><article class="tool"><div class="icon">◎</div><h3>Instagram Giveaway Picker</h3><p>Pick winners from whole comments and likes.</p><a href="#instagram">Try Instagram Giveaway ›</a></article><article class="tool"><div class="icon">𝕏</div><h3>X Giveaway Picker</h3><p>Pick winners from whole retweets and replies.</p><a href="#twitter">Try X Giveaway ›</a></article><article class="tool"><div class="icon">▶</div><h3>YouTube Giveaway Picker</h3><p>Pick winners from all your video comments.</p><a href="#youtube">Try YouTube Giveaway ›</a></article></div></section>
+        <section class="section tint" id="chat"><div class="chat-title">simpliers Chat</div><h2>Instagram Automations</h2><div class="chat-grid"><article class="chat-card"><h3>CHAT For Influencers</h3><p>Turn comments and DMs into real growth with Instagram DM automations.</p><a href="#influencers">Discover More ›</a></article><article class="chat-card"><h3>CHAT For Brands</h3><p>Answer product questions instantly, send links automatically, and convert shoppers faster.</p><a href="#brands">Learn More ›</a></article><article class="chat-card"><h3>CHAT For Agencies</h3><p>Scale your client portfolio with organized inboxes, smart automations and teamwork.</p><a href="#agencies">Discover More ›</a></article></div></section>
+      </main>
+    </div><footer><div><a class="brand" href="#top">simpliers <span>Giveaway</span></a><p>From Türkiye with love. Run fair, transparent social media giveaways for the communities you care about.</p></div><small>© 2026 simpliers. All rights reserved.</small></footer></div>
+    <aside class="cookie" aria-label="Cookie preferences"><h3>🍪 Cookie Preferences</h3><p>We use cookies to provide you with the best experience. You can manage your preferences below.</p><div class="cookie-actions"><button class="reject" type="button" onclick="this.closest('.cookie').remove()">Reject</button><a href="#settings">Manage Settings⌄</a><button type="button" onclick="this.closest('.cookie').remove()">Accept!</button></div></aside>
   </body>
 </html>
